@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AL TAHER | Disc Cost & Efficiency Calculator</title>
+  <style>
+    :root{
+      --bg:#f5f6f8;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --red:#e11d2e;
+      --shadow:0 10px 25px rgba(17,24,39,0.06);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    body{ margin:0; background:var(--bg); color:var(--text); }
+    .wrap{ max-width:980px; margin:0 auto; padding:22px; }
+
+    /* Header */
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; background:var(--card);
+      border:1px solid var(--border); border-radius:16px;
+      padding:14px 16px; box-shadow:var(--shadow);
+      margin-bottom:14px; flex-wrap:wrap;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand img{ height:46px; width:auto; display:block; }
+    .titles{ line-height:1.15; min-width:0; }
+    .name{ font-weight:800; letter-spacing:0.5px; color:var(--red); }
+    .tag{ font-size:12px; color:var(--muted); margin-top:2px; }
+    .site a{
+      font-size:12px; color:var(--muted); text-decoration:none;
+      border-bottom:1px dashed rgba(107,114,128,0.6); padding-bottom:2px;
+    }
+    .site a:hover{ color:var(--red); border-bottom-color:rgba(225,29,46,0.6); }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-top:12px;
+    }
+    .card h2{ margin:0 0 10px; font-size:15px; }
+
+    label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    input{
+      width:100%; box-sizing:border-box; padding:10px;
+      border-radius:12px; border:1px solid var(--border);
+      background:#fff; color:var(--text); outline:none;
+    }
+    input:focus{
+      border-color:rgba(225,29,46,0.7);
+      box-shadow:0 0 0 4px rgba(225,29,46,0.10);
+    }
+
+    .row{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; }
+    @media (max-width:760px){ .row{ grid-template-columns:1fr; } }
+
+    .out{
+      margin-top:12px;
+      background:#fafafa;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    .kpis{ display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:760px){ .kpis{ grid-template-columns:1fr 1fr 1fr; } }
+
+    .k{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px;
+    }
+    .t{ font-size:12px; color:var(--muted); }
+    .v{ font-size:18px; margin-top:4px; }
+    .v.accent{ color:var(--red); font-weight:800; }
+
+    .msg{ margin-top:10px; font-size:12px; }
+    .err{ color:#b91c1c; }
+    .ok{ color:#15803d; }
+
+    table{ width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td{ padding:10px; border-bottom:1px solid var(--border); text-align:left; font-size:13px; vertical-align:top; }
+    th{ color:var(--muted); font-weight:700; }
+
+    code{ color:var(--red); font-weight:700; background:rgba(225,29,46,0.06); padding:1px 6px; border-radius:8px; }
+    .tiny{ color:var(--muted); font-size:12px; margin-top:10px; line-height:1.35; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <div class="topbar">
+      <div class="brand">
+        <!-- Put al-taher-logo.png in the same folder as this HTML -->
+        <img src="al-taher-logo.png" alt="AL TAHER logo">
+        <div class="titles">
+          <div class="name">AL TAHER</div>
+          <div class="tag">Disc Cost & Efficiency Calculator</div>
+        </div>
+      </div>
+      <div class="site">
+        <a href="https://altaherchemicals.com" target="_blank" rel="noopener">altaherchemicals.com</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Inputs</h2>
+
+      <div class="row">
+        <div>
+          <label>Run time Disc A (min)</label>
+          <input id="tA" type="number" step="0.001" value="5">
+        </div>
+        <div>
+          <label>Material removed Disc A (g)</label>
+          <input id="mA" type="number" step="0.001" value="187">
+        </div>
+        <div>
+          <label>Cost of Disc A (AED)</label>
+          <input id="cA" type="number" step="0.01" value="0">
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label>Run time Disc B (min)</label>
+          <input id="tB" type="number" step="0.001" value="5">
+        </div>
+        <div>
+          <label>Material removed Disc B (g)</label>
+          <input id="mB" type="number" step="0.001" value="63">
+        </div>
+        <div>
+          <label>Cost of Disc B (AED)</label>
+          <input id="cB" type="number" step="0.01" value="0">
+        </div>
+      </div>
+
+      <div id="status" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="out">
+        <div class="kpis">
+          <div class="k"><div class="t">MRR A (g/min)</div><div class="v accent" id="mrrA">—</div></div>
+          <div class="k"><div class="t">MRR B (g/min)</div><div class="v accent" id="mrrB">—</div></div>
+          <div class="k"><div class="t">Speed ratio (A ÷ B)</div><div class="v accent" id="speedRatio">—</div></div>
+        </div>
+
+        <div class="kpis" style="margin-top:10px;">
+          <div class="k"><div class="t">Cost per gram A (AED/g)</div><div class="v" id="cpgA">—</div></div>
+          <div class="k"><div class="t">Cost per gram B (AED/g)</div><div class="v" id="cpgB">—</div></div>
+          <div class="k"><div class="t">Cost efficiency (B ÷ A)</div><div class="v accent" id="costTimes">—</div></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Efficiency metric</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Disc A faster than B (%)</b></td>
+              <td id="fasterPct">—</td>
+            </tr>
+            <tr>
+              <td><b>Disc A cheaper per gram than B (%)</b></td>
+              <td id="cheaperPct">—</td>
+            </tr>
+            <tr>
+              <td>Disc A vs B (summary)</td>
+              <td id="summary">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tiny">
+          <div><code>MRR = MaterialRemoved / Time</code></div>
+          <div><code>Cost per gram = DiscCost / MaterialRemoved</code></div>
+          <div><code>Faster % = (MRR_A / MRR_B − 1) × 100</code></div>
+          <div><code>Cheaper % = (1 − (CPG_A / CPG_B)) × 100</code></div>
+          <div><code>Cost efficiency (times) = CPG_B / CPG_A</code></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  function n(id){
+    const v = parseFloat($(id).value);
+    return Number.isFinite(v) ? v : NaN;
+  }
+  function fmt(x, d=2){
+    if (!Number.isFinite(x)) return "—";
+    const p = 10 ** d;
+    return (Math.round(x*p)/p).toFixed(d);
+  }
+  function pct(x, d=1){
+    if (!Number.isFinite(x)) return "—";
+    return fmt(x, d) + "%";
+  }
+
+  function update(){
+    const tA = n("tA"), mA = n("mA"), cA = n("cA");
+    const tB = n("tB"), mB = n("mB"), cB = n("cB");
+
+    const status = $("status");
+    const ok =
+      Number.isFinite(tA) && tA > 0 &&
+      Number.isFinite(mA) && mA > 0 &&
+      Number.isFinite(tB) && tB > 0 &&
+      Number.isFinite(mB) && mB > 0 &&
+      Number.isFinite(cA) && cA >= 0 &&
+      Number.isFinite(cB) && cB >= 0;
+
+    if (!ok){
+      status.className = "msg err";
+      status.textContent = "Enter valid numbers: time > 0, material > 0, cost ≥ 0.";
+    } else {
+      status.className = "msg ok";
+      status.textContent = "Calculated automatically as you type.";
+    }
+
+    // MRR
+    const mrrA = (mA > 0 && tA > 0) ? (mA / tA) : NaN;
+    const mrrB = (mB > 0 && tB > 0) ? (mB / tB) : NaN;
+    $("mrrA").textContent = fmt(mrrA, 2);
+    $("mrrB").textContent = fmt(mrrB, 2);
+
+    // Speed ratio and faster %
+    const speedRatio = (Number.isFinite(mrrA) && Number.isFinite(mrrB) && mrrB > 0) ? (mrrA / mrrB) : NaN;
+    $("speedRatio").textContent = Number.isFinite(speedRatio) ? (fmt(speedRatio, 2) + "×") : "—";
+    const fasterPct = Number.isFinite(speedRatio) ? ((speedRatio - 1) * 100) : NaN;
+    $("fasterPct").textContent = pct(fasterPct, 1);
+
+    // Cost per gram
+    const cpgA = (Number.isFinite(cA) && mA > 0) ? (cA / mA) : NaN;
+    const cpgB = (Number.isFinite(cB) && mB > 0) ? (cB / mB) : NaN;
+    $("cpgA").textContent = fmt(cpgA, 6);
+    $("cpgB").textContent = fmt(cpgB, 6);
+
+    // Cheaper % (positive means A is cheaper)
+    const cheaperPct = (Number.isFinite(cpgA) && Number.isFinite(cpgB) && cpgB > 0)
+      ? ((1 - (cpgA / cpgB)) * 100)
+      : NaN;
+    $("cheaperPct").textContent = pct(cheaperPct, 1);
+
+    // Cost efficiency times (how many times better A is vs B in AED/g terms)
+    const costTimes = (Number.isFinite(cpgA) && Number.isFinite(cpgB) && cpgA > 0)
+      ? (cpgB / cpgA)
+      : NaN;
+    $("costTimes").textContent = Number.isFinite(costTimes) ? (fmt(costTimes, 2) + "×") : "—";
+
+    // Summary
+    let summary = "—";
+    if (Number.isFinite(speedRatio) && Number.isFinite(costTimes)) {
+      summary = `A is ${fmt(speedRatio,2)}× faster and ${fmt(costTimes,2)}× more cost-efficient (AED/g) than B.`;
+    } else if (Number.isFinite(speedRatio)) {
+      summary = `A is ${fmt(speedRatio,2)}× faster than B.`;
+    } else if (Number.isFinite(costTimes)) {
+      summary = `A is ${fmt(costTimes,2)}× more cost-efficient (AED/g) than B.`;
+    }
+    $("summary").textContent = summary;
+  }
+
+  ["tA","mA","cA","tB","mB","cB"].forEach(id => {
+    $(id).addEventListener("input", update);
+  });
+
+  update();
+</script>
+</body>
+</html>
